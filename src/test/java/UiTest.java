@@ -1,3 +1,5 @@
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -8,10 +10,23 @@ import static org.openqa.selenium.Keys.ENTER;
 
 public class UiTest {
 
+    private WebDriver webDriver;
+
+    @BeforeEach
+    public void setUp() {
+        webDriver = new ChromeDriver();
+        webDriver.manage().window().maximize();
+    }
+
+    @AfterEach
+    public void tearDown() {
+        if (webDriver != null) {
+            webDriver.quit();
+        }
+    }
+
     @Test
     public void searchIntellijIdea() throws InterruptedException {
-        WebDriver webDriver = new ChromeDriver();
-        webDriver.manage().window().maximize();
         webDriver.get("https://dzen.ru/?yredirect=true");
 
         Thread.sleep(10000);
@@ -28,13 +43,10 @@ public class UiTest {
         search.sendKeys("Intellij Idea");
         search.sendKeys(ENTER);
         Thread.sleep(3000);
-        webDriver.quit();
     }
 
     @Test
     public void searchJava() throws InterruptedException {
-        WebDriver webDriver = new ChromeDriver();
-        webDriver.manage().window().maximize();
         webDriver.get("https://dzen.ru/?yredirect=true");
 
         Thread.sleep(10000);
@@ -51,13 +63,10 @@ public class UiTest {
         search.sendKeys("Java");
         search.sendKeys(ENTER);
         Thread.sleep(3000);
-        webDriver.quit();
     }
 
     @Test
     public void searchAI() throws InterruptedException {
-        WebDriver webDriver = new ChromeDriver();
-        webDriver.manage().window().maximize();
         webDriver.get("https://dzen.ru/?yredirect=true");
 
         Thread.sleep(10000);
@@ -74,13 +83,10 @@ public class UiTest {
         search.sendKeys("AI");
         search.sendKeys(ENTER);
         Thread.sleep(3000);
-        webDriver.quit();
     }
 
     @Test
     public void searchCars() throws InterruptedException {
-        WebDriver webDriver = new ChromeDriver();
-        webDriver.manage().window().maximize();
         webDriver.get("https://dzen.ru/?yredirect=true");
 
         Thread.sleep(10000);
@@ -97,6 +103,5 @@ public class UiTest {
         search.sendKeys("Cars");
         search.sendKeys(ENTER);
         Thread.sleep(3000);
-        webDriver.quit();
     }
 }
