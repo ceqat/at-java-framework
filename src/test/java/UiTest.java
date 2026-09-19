@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import java.time.Duration;
+
 public class UiTest {
 
     private WebDriver webDriver;
@@ -15,6 +17,8 @@ public class UiTest {
         webDriver = new ChromeDriver();
         webDriver.manage().window().maximize();
 
+        // Implicit wait
+        webDriver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         dzenPage = new DzenPage(webDriver);
     }
 

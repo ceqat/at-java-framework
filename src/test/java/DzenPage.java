@@ -1,8 +1,13 @@
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 import static org.openqa.selenium.Keys.ENTER;
+import static org.openqa.selenium.support.ui.ExpectedConditions.elementToBeClickable;
 
 public class DzenPage {
     private final WebDriver driver;
@@ -20,20 +25,19 @@ public class DzenPage {
         driver.get("https://dzen.ru/?yredirect=true");
     }
 
-    public void closeFirstCross() throws InterruptedException {
-        Thread.sleep(10000);
+    public void closeFirstCross() {
+        // Explicit wait
+        WebDriverWait webDriverWait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        webDriverWait.until(elementToBeClickable(firstCross));
         driver.findElement(firstCross).click();
     }
 
-    public void closeSecondCross() throws InterruptedException {
-        Thread.sleep(5000);
+    public void closeSecondCross() {
         driver.findElement(header).click();
-        Thread.sleep(5000);
         driver.findElement(secondCross).click();
     }
 
     public void search(String text) throws InterruptedException {
-        Thread.sleep(5000);
         WebElement search = driver.findElement(searchIframe);
         search.click();
         search.sendKeys(text);
