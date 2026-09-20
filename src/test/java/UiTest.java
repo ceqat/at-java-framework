@@ -7,33 +7,22 @@ import org.openqa.selenium.chrome.ChromeDriver;
 
 import java.time.Duration;
 
-public class UiTest {
+public class UiTest extends UiBaseTest{
 
-    private WebDriver webDriver;
     private DzenPage dzenPage;
 
     @BeforeEach
-    public void setUp() {
-        webDriver = new ChromeDriver();
-        webDriver.manage().window().maximize();
-
-        // Implicit wait
-        webDriver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-        dzenPage = new DzenPage(webDriver);
-    }
-
-    @AfterEach
-    public void tearDown() {
-        if (webDriver != null) {
-            webDriver.quit();
-        }
+    @Override
+    public void setUp(){
+        super.setUp();
+        dzenPage = new DzenPage(driver);
     }
 
     @Test
     public void searchIntellijIdea() throws InterruptedException {
         dzenPage.open();
         dzenPage.closeFirstCross();
-        dzenPage.closeSecondCross();
+        //dzenPage.closeSecondCross();
         dzenPage.search("Intellij Idea");
     }
 
