@@ -1,47 +1,34 @@
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import com.codeborne.selenide.SelenideElement;
 
-import java.time.Duration;
-
+import static com.codeborne.selenide.Condition.clickable;
+import static com.codeborne.selenide.Selenide.$x;
+import static com.codeborne.selenide.Selenide.open;
 import static org.openqa.selenium.Keys.ENTER;
-import static org.openqa.selenium.support.ui.ExpectedConditions.elementToBeClickable;
 
 public class DzenPage {
-    private final WebDriver driver;
 
-    private final By firstCross = By.xpath("//span[@aria-label='Закрыть']");
-    private final By header = By.xpath("//*[@id=\"dzen-header\"]/div[1]/a");
-    private final By secondCross = By.xpath("/html/body/div[12]/div[2]/div/button");
-    private final By searchIframe = By.xpath("//iframe[@id='ya-search-iframe-283dku']");
+    private final SelenideElement firstCross = $x("//span[@aria-label='Закрыть']");
+    private final SelenideElement header = $x("//*[@id=\"dzen-header\"]/div[1]/a");
+    private final SelenideElement secondCross = $x("/html/body/div[12]/div[2]/div/button");
+    private final SelenideElement searchIframe = $x("//iframe[@id='ya-search-iframe-283dku']");
 
-    public DzenPage(WebDriver driver) {
-        this.driver = driver;
-    }
-
-    public void open() {
-        driver.get("https://dzen.ru/?yredirect=true");
+    public void openPage() {
+        open("https://dzen.ru/?yredirect=true");
     }
 
     public void closeFirstCross() {
-        // Explicit wait
-        WebDriverWait webDriverWait = new WebDriverWait(driver, Duration.ofSeconds(15));
-        webDriverWait.until(elementToBeClickable(firstCross));
-        driver.findElement(firstCross).click();
+        firstCross.shouldBe(clickable).click();
     }
 
     public void closeSecondCross() {
-        driver.findElement(header).click();
-        driver.findElement(secondCross).click();
+        header.shouldBe(clickable).click();
+        secondCross.shouldBe(clickable).click();
     }
 
     public void search(String text) throws InterruptedException {
-        WebElement search = driver.findElement(searchIframe);
-        search.click();
-        search.sendKeys(text);
-        search.sendKeys(ENTER);
+        searchIframe.shouldBe(clickable).click();
+        searchIframe.sendKeys(text);
+        searchIframe.sendKeys(ENTER);
         Thread.sleep(5000);
     }
 }
