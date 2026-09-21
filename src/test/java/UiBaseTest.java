@@ -8,6 +8,7 @@ public abstract class UiBaseTest {
     @BeforeEach
     public void setUp() {
         Configuration.browserSize = "1920*1080";
+        int x = 1;
         Configuration.timeout = CFG.timeout();
     }
 }
