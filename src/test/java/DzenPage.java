@@ -13,7 +13,7 @@ public class DzenPage {
     private final SelenideElement searchIframe = $x("//iframe[@id='ya-search-iframe-283dku']");
 
     public void openPage() {
-        open("https://dzen.ru/?yredirect=true");
+        open(UiBaseTest.CFG.baseUrl());
     }
 
     public void closeFirstCross() {

@@ -1,13 +1,13 @@
 import com.codeborne.selenide.Configuration;
+import org.aeonbits.owner.ConfigFactory;
 import org.junit.jupiter.api.BeforeEach;
-import org.openqa.selenium.WebDriver;
 
 public abstract class UiBaseTest {
-    protected WebDriver driver;
+    protected static final ProjectConfig CFG = ConfigFactory.create(ProjectConfig.class);
 
     @BeforeEach
     public void setUp() {
         Configuration.browserSize = "1920*1080";
-        Configuration.timeout = 8000;
+        Configuration.timeout = CFG.timeout();
     }
 }
